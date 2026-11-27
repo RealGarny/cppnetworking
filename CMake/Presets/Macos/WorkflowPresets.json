@@ -1,0 +1,44 @@
+{
+  "version": 10,
+  "include": [
+    "ConfigurePresets.json",
+    "BuildPresets.json",
+    "TestPresets.json"
+  ],
+  "workflowPresets": [
+    {
+      "name": "macos-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "macos-debug"
+        },
+        {
+          "type": "build",
+          "name": "macos-debug"
+        },
+        {
+          "type": "test",
+          "name": "macos-debug"
+        }
+      ]
+    },
+    {
+      "name": "macos-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "macos-release"
+        },
+        {
+          "type": "build",
+          "name": "macos-release"
+        },
+        {
+          "type": "test",
+          "name": "macos-release"
+        }
+      ]
+    }
+  ]
+}

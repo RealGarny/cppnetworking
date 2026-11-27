@@ -1,0 +1,9 @@
+{
+  "version": 10,
+  "include": [
+    "Windows/ConfigurePresets.json",
+    "Windows/BuildPresets.json",
+    "Windows/TestPresets.json",
+    "Windows/WorkflowPresets.json"
+  ]
+}

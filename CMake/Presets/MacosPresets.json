@@ -1,0 +1,9 @@
+{
+  "version": 10,
+  "include": [
+    "Macos/ConfigurePresets.json",
+    "Macos/BuildPresets.json",
+    "Macos/TestPresets.json",
+    "Macos/WorkflowPresets.json"
+  ]
+}

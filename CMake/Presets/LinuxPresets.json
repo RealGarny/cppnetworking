@@ -1,0 +1,9 @@
+{
+  "version": 10,
+  "include": [
+    "Linux/ConfigurePresets.json",
+    "Linux/BuildPresets.json",
+    "Linux/TestPresets.json",
+    "Linux/WorkflowPresets.json"
+  ]
+}
