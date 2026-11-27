@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(Raytracer_in_one_weekend VERSION 1.0.0 LANGUAGES CXX)
+project(client_server_architecture VERSION 1.0.0 LANGUAGES CXX)
 
 if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 21)
     message(FATAL_ERROR "Required minimum clang version 21, but was ${CMAKE_CXX_COMPILER_VERSION}.")
