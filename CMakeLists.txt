@@ -15,3 +15,4 @@ Set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${OUTPUT_DIR})
 
 add_subdirectory(core)
 add_subdirectory(project1)
+add_subdirectory(project2)
