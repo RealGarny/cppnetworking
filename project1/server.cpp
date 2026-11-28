@@ -11,7 +11,7 @@ int main() {
   TcpListener server{1280};
 
   while (true) {
-    TcpSocket clientSocket = server.acceptClient();
+    auto [clientSocket, _] = server.acceptClient();
 
     std::string message = clientSocket.receive();
     std::cout << "Recieved Message: " << message << "\n";
