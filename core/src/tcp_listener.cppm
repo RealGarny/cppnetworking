@@ -1,52 +1,35 @@
 module;
 #include <WinSock2.h>
-#include <stdexcept>
-#include <string>
+#include <utility>
 export module networking:tcpListener;
 
 import :tcpSocket;
+import :baseSocket;
 
-export class TcpListener {
+export class TcpListener : public BaseSocket {
 public:
-  TcpListener(uint16_t port)
-      : sock_{socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)} {
-    sockaddr_in addr;
-    addr.sin_family = AF_INET;
-    addr.sin_port = htons(port);
-    addr.sin_addr.s_addr = htonl(INADDR_ANY);
+  explicit TcpListener(uint16_t port) : BaseSocket(SOCK_STREAM, IPPROTO_TCP) {
+    BOOL opt = TRUE;
+    if (setsockopt(handle(), SOL_SOCKET, SO_REUSEADDR,
+                   reinterpret_cast<const char *>(&opt),
+                   sizeof(opt)) == SOCKET_ERROR) {
+      throwLastError("setsockopt(SO_REUSEADDR) failed");
+    }
 
-    if (bind(sock_, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) ==
-        SOCKET_ERROR) {
-      closesocket(sock_);
-      throw std::runtime_error("Bind failed: " +
-                               std::to_string(WSAGetLastError()));
-    };
+    bindPort(port);
 
-    if (listen(sock_, SOMAXCONN) == SOCKET_ERROR) {
-      int err = WSAGetLastError();
-      closesocket(sock_);
-      throw std::runtime_error("Listen failed: " + std::to_string(err));
+    if (listen(handle(), SOMAXCONN) == SOCKET_ERROR) {
+      throwLastError("Listen failed");
     }
   }
 
-  TcpSocket acceptClient() {
+  std::pair<TcpSocket, Endpoint> acceptClient() {
     sockaddr_in clientAddr{};
     int clientSize = sizeof(clientAddr);
 
-    return TcpSocket{
-        accept(sock_, reinterpret_cast<sockaddr *>(&clientAddr), &clientSize)};
+    return {
+        TcpSocket{accept(handle(), reinterpret_cast<sockaddr *>(&clientAddr),
+                         &clientSize)},
+        parseSockAddr(clientAddr)};
   }
-
-  ~TcpListener() {
-    if (sock_ != INVALID_SOCKET) {
-      closesocket(sock_);
-    }
-  }
-
-  // no copy
-  TcpListener(const TcpListener &) = delete;
-  TcpListener &operator=(const TcpListener &) = delete;
-
-private:
-  SOCKET sock_;
 };
