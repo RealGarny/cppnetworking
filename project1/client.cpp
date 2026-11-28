@@ -7,7 +7,7 @@ void handleRequest(TcpSocket &socket, std::string_view string) {
   std::cout << "sending request to the server...\n";
   socket.sendAll(string.data());
 
-  std::string response = socket.recieve();
+  std::string response = socket.receive();
   std::cout << response << "\n";
 }
 

@@ -13,7 +13,7 @@ int main() {
   while (true) {
     TcpSocket clientSocket = server.acceptClient();
 
-    std::string message = clientSocket.recieve();
+    std::string message = clientSocket.receive();
     std::cout << "Recieved Message: " << message << "\n";
     std::reverse(message.begin(), message.end());
     clientSocket.sendAll(message);
